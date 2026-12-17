@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { nativeApplicationVersion as currentVersion } from 'expo-application';
+import ExpoConstants from 'expo-constants';
 import {
   getLastNotificationResponseAsync,
   scheduleNotificationAsync,
@@ -27,7 +28,10 @@ export const useStartupUpdateChecker = (isInitialized: boolean) => {
   // If there is an error, nothing will happen.
   const { data: latestRelease } = useGetLatestRelease({
     enabled:
-      Platform.OS !== 'web' && checkForUpdatesOnAppStart && isInitialized,
+      Platform.OS !== 'web' &&
+      !ExpoConstants.expoConfig?.extra?.playlistReviewBuild &&
+      checkForUpdatesOnAppStart &&
+      isInitialized,
   });
 
   // get latest version number without the 'v' prefix

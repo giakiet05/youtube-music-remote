@@ -10,6 +10,11 @@ Download the app [here](https://github.com/franz-dc/youtube-music-remote/release
 
 For the web version, see the [dedicated section](#web-version) below.
 
+## Enhanced playlist API
+
+This fork adds account playlist browsing and selected-song playback through the
+enhanced Pear Desktop API. See [playlist setup, review builds and checks](docs/playlists.md).
+
 ## Screenshots
 
 <p float="left">
@@ -24,7 +29,7 @@ You should have YouTube Music Desktop installed. You can get it from [here](http
 ## Getting Started
 
 1. From YouTube Music Desktop, enable the API Server plugin.
-2. Set the authorization strategy to `No authorization`.
+2. Choose an authorization strategy. With authorization enabled, approve the remote in Pear Desktop when prompted.
 3. Install YouTube Music Remote to your device or access the web version.
 4. Configure the connection settings.
 5. Enjoy controlling YouTube Music remotely!
@@ -67,5 +72,5 @@ yarn android # or yarn web
 
 There are some limitations to the app mostly due to the limitations of the API server:
 
-- Authorization strategy must be set to `No authorization` in the plugin configuration (for now).
+- Playlist browsing requires the enhanced Pear Desktop playlist API.
 - Only songs are shown in the search results.

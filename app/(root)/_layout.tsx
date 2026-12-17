@@ -31,6 +31,11 @@ const Layout = () => {
     <GestureHandlerRootView style={styles.container}>
       <Appbar.Header>
         <Appbar.Content title={t('queue.title')} />
+        <Appbar.Action
+          icon='playlist-music'
+          accessibilityLabel='Browse playlists'
+          onPress={() => pushFromMenu('/library')}
+        />
         <Appbar.Action icon='magnify' onPress={() => pushFromMenu('/search')} />
         <Menu
           visible={menuVisible}

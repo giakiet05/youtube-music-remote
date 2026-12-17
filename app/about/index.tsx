@@ -1,4 +1,5 @@
 import * as Application from 'expo-application';
+import ExpoConstants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
 import { Image, Linking, Platform, StyleSheet } from 'react-native';
 import { List, Text } from 'react-native-paper';
@@ -45,7 +46,10 @@ const About = () => {
           ? t('webVersion')
           : Application.nativeApplicationVersion}
       </Text>
-      {Platform.OS !== 'web' && <UpdateChecker />}
+      {Platform.OS !== 'web' &&
+        !ExpoConstants.expoConfig?.extra?.playlistReviewBuild && (
+          <UpdateChecker />
+        )}
       <List.Item
         title='GitHub'
         left={(props) => <List.Icon {...props} icon='github' />}

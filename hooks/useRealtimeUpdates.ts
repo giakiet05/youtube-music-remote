@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 import useWebSocket, { ReadyState } from 'react-use-websocket-lite';
 
 import {
+  api,
   isWebsocketConnectingAtom,
   isWebsocketErrorAtom,
   queryClient,
@@ -26,19 +27,33 @@ const QUEUE_REFETCH_DELAY_MS = 500;
  */
 export const useRealtimeUpdates = (enabled: boolean) => {
   const [ipAddress] = useSettingAtom('ipAddress');
+  const [profile] = useSettingAtom('connectionProfile');
   const connectionString = useConnectionString('ws');
   const url = `${connectionString}/ws`;
+  const host = connectionString
+    .replace(/^ws/, 'http')
+    .replace(/\/api\/v1$/, '');
+  const resolveSocketUrl = useCallback(
+    () => api({ host, profile }).getWebSocketUrl(),
+    [host, profile]
+  );
 
-  // clear query cache on url change
+  // Library queries are already connection-scoped and must survive player reloads.
+  // Reset only the existing player caches on connection changes.
   useEffect(() => {
-    queryClient.clear();
+    queryClient.removeQueries({
+      predicate: (query) => query.queryKey[0] !== 'library',
+    });
   }, [url]);
 
   const ws = useWebSocket({
-    url,
+    url: resolveSocketUrl,
+    retryOnError: true,
     connect: enabled && !!ipAddress,
     onClose: () => {
-      queryClient.clear();
+      queryClient.removeQueries({
+        predicate: (query) => query.queryKey[0] !== 'library',
+      });
     },
     onError: (e: any) => {
       if (e?.message === 'Software caused connection abort') {
@@ -47,7 +62,9 @@ export const useRealtimeUpdates = (enabled: boolean) => {
         queryClient.refetchQueries({ queryKey: ['queue'] });
       } else {
         store.set(isWebsocketErrorAtom, true);
-        queryClient.clear();
+        queryClient.removeQueries({
+          predicate: (query) => query.queryKey[0] !== 'library',
+        });
       }
     },
     onMessage: async (event) => {

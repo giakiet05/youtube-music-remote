@@ -13,88 +13,88 @@ import { getQueueItemId } from '@/utils/queue';
 
 // Player
 export const pause = async () => {
-  await api.post('/pause');
+  await api().post('/pause');
 };
 
 export const togglePlayPause = async () => {
-  await api.post('/toggle-play');
+  await api().post('/toggle-play');
 };
 
 export const playPreviousTrack = async () => {
-  await api.post('/previous');
+  await api().post('/previous');
 };
 
 export const playNextTrack = async () => {
-  await api.post('/next');
+  await api().post('/next');
 };
 
 export const seek = async (seconds: number) => {
-  await api.post('/seek-to', { seconds });
+  await api().post('/seek-to', { seconds });
 };
 
 export const getShuffleState = async () => {
-  const { data } = await api.get<{ state: boolean }>('/shuffle');
+  const { data } = await api().get<{ state: boolean }>('/shuffle');
   return data.state;
 };
 
 export const toggleShuffle = async () => {
-  await api.post('/shuffle');
+  await api().post('/shuffle');
 };
 
 export const getRepeatMode = async () => {
-  const { data } = await api.get<{ mode: RepeatMode | null }>('/repeat-mode');
+  const { data } = await api().get<{ mode: RepeatMode | null }>('/repeat-mode');
   return data.mode;
 };
 
 export const switchRepeat = async () => {
-  await api.post('/switch-repeat', { iteration: 1 });
+  await api().post('/switch-repeat', { iteration: 1 });
 };
 
 export const getVolume = async () => {
-  const { data } = await api.get<{ state: number; isMuted: boolean }>(
+  const { data } = await api().get<{ state: number; isMuted: boolean }>(
     '/volume'
   );
   return data;
 };
 
 export const updateVolume = async (volume: number) => {
-  await api.post('/volume', { volume: Math.floor(volume) });
+  await api().post('/volume', { volume: Math.floor(volume) });
 };
 
 export const getFullScreen = async () => {
-  const { data } = await api.get<{ state: boolean }>('/fullscreen');
+  const { data } = await api().get<{ state: boolean }>('/fullscreen');
   return data.state;
 };
 
 export const setFullScreen = async (state: boolean) => {
-  await api.post('/fullscreen', { state });
+  await api().post('/fullscreen', { state });
 };
 
 export const toggleMute = async () => {
-  await api.post('/toggle-mute');
+  await api().post('/toggle-mute');
 };
 
 // Song
 export const getLikeState = async () => {
-  const { data } = await api.get<{ state: LikeState }>('/like-state');
+  const { data } = await api().get<{ state: LikeState }>('/like-state');
   return data.state;
 };
 
 export const toggleLikeSong = async () => {
-  await api.post('/like');
+  await api().post('/like');
 };
 
-export const toggleDislikeSong = async () => await api.post('/dislike');
+export const toggleDislikeSong = async () => await api().post('/dislike');
 
 export const getSongInfo = async () => {
-  const { status, data } = await api.get<SongInfoSchema>('/song');
+  const { status, data } = await api().get<SongInfoSchema>('/song');
   if (status === 204) return null;
   return data;
 };
 
 // Queue Info
 export const getQueue = async () => {
-  const { status, data } = await api.get<QueueSchema>('/queue');
+  const { status, data } = await api().get<QueueSchema>('/queue');
   if (status === 204) return null;
   return data;
 };
@@ -104,7 +104,7 @@ export const addSongToQueue = async (
   insertPosition:
     'INSERT_AT_END' | 'INSERT_AFTER_CURRENT_VIDEO' = 'INSERT_AT_END'
 ) => {
-  await api.post('/queue', { videoId, insertPosition });
+  await api().post('/queue', { videoId, insertPosition });
 };
 
 // Queue edits are applied optimistically in the UI, so requests that depend on
@@ -120,7 +120,7 @@ const withQueueEditLock = <T>(edit: () => Promise<T>): Promise<T> => {
 };
 
 export const changeActiveSongInQueue = (index: number) =>
-  withQueueEditLock(() => api.patch('/queue', { index }));
+  withQueueEditLock(() => api().patch('/queue', { index }));
 
 const QUEUE_MOVE_POLL_INTERVAL_MS = 100;
 const QUEUE_MOVE_POLL_MAX_ATTEMPTS = 20;
@@ -151,12 +151,12 @@ export const moveSongInQueue = (
   movedItemId?: string
 ) =>
   withQueueEditLock(async () => {
-    await api.patch(`/queue/${fromIndex}`, { toIndex });
+    await api().patch(`/queue/${fromIndex}`, { toIndex });
     await waitForSongToMove(toIndex, movedItemId);
   });
 
 export const removeSongFromQueue = (index: number) =>
-  withQueueEditLock(() => api.delete(`/queue/${index}`));
+  withQueueEditLock(() => api().delete(`/queue/${index}`));
 
 // Search
 export const search = async (searchParams: {
@@ -164,7 +164,10 @@ export const search = async (searchParams: {
   params?: string;
   continuation?: string;
 }) => {
-  const { data } = await api.post<SearchResultSchema>('/search', searchParams);
+  const { data } = await api().post<SearchResultSchema>(
+    '/search',
+    searchParams
+  );
   return data;
 };
 

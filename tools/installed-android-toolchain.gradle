@@ -1,0 +1,7 @@
+// Override Expo's NDK default only when explicitly selecting an installed NDK.
+gradle.beforeProject { project ->
+    def installedNdk = System.getenv('PLAYLIST_ANDROID_NDK')
+    if (project.parent == null && installedNdk) {
+        project.ext.ndkVersion = installedNdk
+    }
+}
