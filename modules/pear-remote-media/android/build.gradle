@@ -1,0 +1,44 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.pearremote'
+version = '0.1.0'
+
+android {
+  namespace 'expo.modules.pearremote'
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+// Both APIs are already supplied by the installed React Native/Expo dependency graph.
+dependencies {
+  implementation 'com.facebook.react:react-android'
+}
+
+// Run dependency-free native logic checks without adding a test framework.
+tasks.register('verifyRemoteMedia', JavaExec) {
+  dependsOn 'compileReleaseUnitTestKotlin'
+  mainClass = 'expo.modules.pearremote.RemoteMediaLogicTestKt'
+  doFirst {
+    classpath = files(tasks.named('compileReleaseUnitTestKotlin').get().destinationDirectory,
+      tasks.named('compileReleaseKotlin').get().destinationDirectory) +
+      tasks.named('compileReleaseKotlin').get().libraries.filter { it.name.startsWith('kotlin-stdlib') }
+  }
+}
+
+// Use only the already resolved native transport jars for real loopback I/O regression checks.
+tasks.register('verifyRemoteTransport', JavaExec) {
+  dependsOn 'compileReleaseUnitTestKotlin'
+  mainClass = 'expo.modules.pearremote.RemoteTransportChecks'
+  doFirst {
+    classpath = files(tasks.named('compileReleaseUnitTestKotlin').get().destinationDirectory,
+      tasks.named('compileReleaseKotlin').get().destinationDirectory) +
+      tasks.named('compileReleaseKotlin').get().libraries.filter {
+        it.name.startsWith('kotlin-stdlib') || it.name.startsWith('okhttp') || it.name.startsWith('okio')
+      }
+  }
+}

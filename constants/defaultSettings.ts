@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS: SettingsSchema = {
   // general
   language: 'system',
   keepScreenOn: false,
+  mediaControls: false,
   checkForUpdatesOnAppStart: true,
   // extras
   isFreshInstall: false,

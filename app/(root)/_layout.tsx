@@ -32,6 +32,11 @@ const Layout = () => {
       <Appbar.Header>
         <Appbar.Content title={t('queue.title')} />
         <Appbar.Action
+          icon='compass-outline'
+          accessibilityLabel='Browse music'
+          onPress={() => pushFromMenu('/browse')}
+        />
+        <Appbar.Action
           icon='playlist-music'
           accessibilityLabel='Browse playlists'
           onPress={() => pushFromMenu('/library')}

@@ -28,6 +28,7 @@ import {
   useRealtimeUpdates,
   useStartupUpdateChecker,
 } from '@/hooks';
+import { useRemoteMedia } from '@/hooks/useRemoteMedia';
 
 const systemColorScheme = Appearance.getColorScheme() || 'dark';
 
@@ -186,6 +187,7 @@ const StackWithConfig = () => {
   }, [isLandscape]);
 
   useRealtimeUpdates(isInitialized);
+  useRemoteMedia(isInitialized);
 
   if (!isInitialized) return null;
 

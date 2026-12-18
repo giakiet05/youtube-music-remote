@@ -10,6 +10,7 @@ import {
   SettingsSubheader,
   TextDialog,
 } from '@/components';
+import { RemoteMediaSettings } from '@/components/Library/RemoteMediaSettings';
 import { settingAtomFamily, store, useSettingAtom } from '@/configs';
 import {
   OPTION_SETTINGS,
@@ -144,6 +145,7 @@ const Settings = () => {
       </List.Section>
       <List.Section>
         <SettingsSubheader>{t('general.title')}</SettingsSubheader>
+        {Platform.OS === 'android' && <RemoteMediaSettings />}
         <SettingsListItem
           category='general'
           setting='language'

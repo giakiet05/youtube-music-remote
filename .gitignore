@@ -31,3 +31,6 @@ expo-env.d.ts
 # prebuild
 /android
 /ios
+# Local Expo native module outputs
+/modules/*/android/build/
+/modules/*/android/.cxx/
